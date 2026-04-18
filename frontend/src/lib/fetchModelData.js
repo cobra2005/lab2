@@ -8,7 +8,9 @@ import models from "../modelData/models";
  */
 function fetchModel(url) {
   return new Promise((resolve, reject) => {
-    fetch('http://localhost:8081' + url)
+    // Sử dụng biến môi trường lấy từ Vercel lúc deploy, nếu không có thì dùng localhost (cho lúc chạy dev trên máy)
+    const backendUrl = process.env.REACT_APP_API_URL || 'http://localhost:8081';
+    fetch(backendUrl + url)
       .then(response => {
         if (!response.ok) {
           return response.text().then(text => reject(new Error(text || response.statusText)));
